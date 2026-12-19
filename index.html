@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Unitile | Raised Access Flooring Estimator</title>
+<style>
+:root{--bg:#f3f6fa;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--navy:#101827;--blue:#2563eb;--card:#fff;--green:#087f5b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+header{background:linear-gradient(120deg,#101827,#1d3557);color:#fff;padding:28px max(20px,calc((100% - 1120px)/2)) 30px}
+.brand{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#b9c9df;font-weight:700}.hero{display:flex;justify-content:space-between;gap:20px;align-items:end;flex-wrap:wrap}.hero h1{font-size:clamp(25px,4vw,36px);line-height:1.15;margin:10px 0 6px}.hero p{color:#c6d2e1;margin:0}.tag{border:1px solid #53657c;border-radius:999px;padding:7px 12px;font-size:12px;color:#e2e8f0}
+main{max-width:1120px;margin:24px auto;padding:0 18px 48px}.layout{display:grid;grid-template-columns:340px 1fr;gap:18px;align-items:start}.panel,.result-card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 5px 20px #0f172a08}.panel{padding:20px}.panel h2,.section-head h2{font-size:17px;margin:0 0 14px}.field{margin:14px 0}.field label{display:block;font-weight:650;font-size:13px;margin-bottom:6px}.field input,.field select{width:100%;border:1px solid #cbd5e1;border-radius:9px;padding:11px 12px;font:inherit;background:#fff;color:var(--ink)}.field small{display:block;color:var(--muted);font-size:11px;margin-top:5px}.unit-input{display:flex}.unit-input input{border-radius:9px 0 0 9px}.unit-input span{display:grid;place-items:center;background:#f1f5f9;border:1px solid #cbd5e1;border-left:0;border-radius:0 9px 9px 0;padding:0 12px;color:#475569;font-size:13px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.btn{border:0;border-radius:9px;padding:10px 14px;font-weight:700;cursor:pointer;font:inherit}.primary{background:var(--blue);color:#fff}.secondary{background:#eaf0f8;color:#23334d}.ghost{background:#fff;border:1px solid var(--line);color:#334155}.hint{font-size:12px;color:var(--muted);margin:12px 0 0}.right{display:grid;gap:18px}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.metric{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px}.metric span{display:block;color:var(--muted);font-size:12px}.metric strong{display:block;font-size:22px;margin-top:5px}.result-card{padding:20px}.section-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}.section-head h2{margin:0}.sub{color:var(--muted);font-size:12px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:560px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);font-size:13px}th{color:#64748b;font-size:11px;text-transform:uppercase;letter-spacing:.06em;background:#f8fafc}td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:650}td:last-child,th:last-child{text-align:right}.formula{color:#64748b;font-weight:400}.notice{background:#fff8e7;border:1px solid #f4dfaa;color:#735313;border-radius:11px;padding:12px 14px;font-size:12px}.saved-list{display:flex;gap:8px;flex-wrap:wrap}.saved-item{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:#f8fafc;font-size:12px;cursor:pointer}.saved-item button{border:0;background:none;color:#b42318;margin-left:8px;cursor:pointer}.foot{color:#7b8798;font-size:11px;margin-top:16px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.summary{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:480px){header{padding:23px 18px}.summary{grid-template-columns:1fr 1fr}.metric strong{font-size:19px}.panel,.result-card{padding:16px}}
+@media print{body{background:#fff}header{background:#fff;color:#111;padding:0 0 16px}.brand,.hero p,.tag{color:#444}.layout{display:block}main{margin:0;padding:0;max-width:none}.panel,.actions,.saved-panel,.hint{display:none!important}.result-card,.metric{box-shadow:none;break-inside:avoid}.right{gap:10px}.notice{margin-top:10px}header .hero h1{font-size:24px}}
+</style>
+</head>
+<body>
+<header><div class="brand">UNITILE • PROJECT ESTIMATION</div><div class="hero"><div><h1>Raised Access Flooring Estimator</h1><p>Quick material take-off using your site thumb-rule quantities.</p></div><div class="tag">SQ FT / SQ M calculator</div></div></header>
+<main>
+<div class="layout">
+<section class="panel">
+<h2>Project details</h2>
+<div class="field"><label for="project">Project / customer name</label><input id="project" placeholder="e.g. Bengaluru office fit-out"></div>
+<div class="field"><label for="area">Floor area</label><div class="unit-input"><input id="area" type="number" min="0" step="any" value="1000"><span id="unitLabel">Sq. ft.</span></div></div>
+<div class="field"><label for="unit">Area unit</label><select id="unit"><option value="sqft">Square feet (Sq. ft.)</option><option value="sqm">Square metres (Sq. m.)</option></select></div>
+<div class="field"><label for="rate">Reference rate (optional)</label><div class="unit-input"><input id="rate" type="number" min="0" step="any" value="20"><span>₹ / Sq. ft.</span></div><small>₹20/Sq. ft. is copied from the handwritten note; edit or set to 0 if not applicable.</small></div>
+<div class="actions"><button class="btn primary" id="calculate">Calculate estimate</button><button class="btn secondary" id="save">Save project</button><button class="btn ghost" id="reset">Reset</button></div>
+<p class="hint">Calculations update automatically when you change the area or unit.</p>
+</section>
+<div class="right">
+<div class="summary">
+<div class="metric"><span>Entered area</span><strong id="areaDisplay">1,000</strong><span id="areaUnitDisplay">Sq. ft.</span></div>
+<div class="metric"><span>Equivalent area</span><strong id="sqmDisplay">92.90</strong><span>Sq. m.</span></div>
+<div class="metric"><span>Reference amount</span><strong id="amountDisplay">₹20,000</strong><span>At entered rate</span></div>
+</div>
+<section class="result-card">
+<div class="section-head"><div><h2>Material quantity estimate</h2><div class="sub" id="projectDisplay">Untitled project</div></div><button class="btn secondary" id="print">Print / Save PDF</button></div>
+<div class="table-wrap"><table><thead><tr><th>Material</th><th>Thumb rule</th><th>Estimated quantity</th></tr></thead><tbody id="materials"></tbody></table></div>
+<div class="foot">Piece quantities are rounded up to the next whole number. Adhesive is shown in litres.</div>
+</section>
+<section class="result-card saved-panel"><div class="section-head"><h2>Saved projects on this device</h2><span class="sub">Stored in this browser</span></div><div class="saved-list" id="savedList"><span class="sub">No saved projects yet.</span></div></section>
+<div class="notice"><strong>Important:</strong> This calculator applies the handwritten thumb rule: 10 Sq. m. = 28 tiles, 32 pedestals, 55 stringers; caps = pedestals; CSK screws = stringers × 2; Bostik = 65 ml per pedestal; wood screws and nylon plugs = 4 each per pedestal. Confirm the actual layout, edge supports, wastage and adhesive consumption with the approved project drawing before ordering or quoting.</div>
+</div>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(n,d=0)=>Number(n).toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const money=n=>'₹'+fmt(n,2);
+function calculate(){
+ const raw=Math.max(0,Number($('area').value)||0),unit=$('unit').value;
+ const sqm=unit==='sqft'?raw/10.7639:raw, sqft=unit==='sqft'?raw:raw*10.7639;
+ const tiles=sqm*2.78,ped=sqm*3.21,stringers=sqm*5.5,csk=stringers*2,bostikL=ped*65/1000,wood=ped*4,plugs=ped*4,caps=ped;
+ $('unitLabel').textContent=unit==='sqft'?'Sq. ft.':'Sq. m.';
+ $('areaDisplay').textContent=fmt(raw,2);$('areaUnitDisplay').textContent=unit==='sqft'?'Sq. ft.':'Sq. m.';
+ $('sqmDisplay').textContent=fmt(sqm,2);$('amountDisplay').textContent=money(sqft*(Number($('rate').value)||0));
+ $('projectDisplay').textContent=$('project').value.trim()||'Untitled project';
+ const rows=[
+ ['Tiles','2.78 / Sq. m.',Math.ceil(tiles)+' Nos.'],
+ ['Pedestals','3.21 / Sq. m.',Math.ceil(ped)+' Nos.'],
+ ['Stringers','5.50 / Sq. m.',Math.ceil(stringers)+' Nos.'],
+ ['Caps','Same as pedestals',Math.ceil(caps)+' Nos.'],
+ ['CSK screws','Stringers × 2',Math.ceil(csk)+' Nos.'],
+ ['Bostik','65 ml × pedestal count',fmt(bostikL,2)+' L'],
+ ['Wood screws','Pedestals × 4',Math.ceil(wood)+' Nos.'],
+ ['Nylon plugs','Pedestals × 4',Math.ceil(plugs)+' Nos.']
+ ];
+ $('materials').innerHTML=rows.map(r=>`<tr><td><strong>${r[0]}</strong></td><td class="formula">${r[1]}</td><td class="num">${r[2]}</td></tr>`).join('');
+}
+['area','unit','rate','project'].forEach(id=>$(id).addEventListener('input',calculate));
+$('calculate').onclick=calculate;
+$('print').onclick=()=>{calculate();window.print()};
+$('reset').onclick=()=>{$('project').value='';$('area').value='1000';$('unit').value='sqft';$('rate').value='20';calculate()};
+function readSaved(){try{return JSON.parse(localStorage.getItem('unitileEstimates')||'[]')}catch(e){return[]}}
+function renderSaved(){const items=readSaved();$('savedList').innerHTML=items.length?items.map((x,i)=>`<span class="saved-item" data-i="${i}">${escapeHtml(x.name||'Untitled')} · ${fmt(x.area)} ${x.unit==='sqft'?'Sq.ft.':'Sq.m.'}<button data-del="${i}" aria-label="Delete saved project">×</button></span>`).join(''):'<span class="sub">No saved projects yet.</span>'}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('save').onclick=()=>{const items=readSaved();items.unshift({name:$('project').value.trim()||'Untitled project',area:Number($('area').value)||0,unit:$('unit').value,rate:Number($('rate').value)||0});localStorage.setItem('unitileEstimates',JSON.stringify(items.slice(0,30)));renderSaved()};
+$('savedList').onclick=e=>{const del=e.target.closest('[data-del]');if(del){const items=readSaved();items.splice(Number(del.dataset.del),1);localStorage.setItem('unitileEstimates',JSON.stringify(items));renderSaved();return}const item=e.target.closest('[data-i]');if(item){const x=readSaved()[Number(item.dataset.i)];$('project').value=x.name;$('area').value=x.area;$('unit').value=x.unit;$('rate').value=x.rate;calculate()}};
+calculate();renderSaved();
+</script>
+</body></html>
